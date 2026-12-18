@@ -155,6 +155,44 @@
   .reveal.in{transform:none}
   @media (prefers-reduced-motion: reduce){.reveal{transform:none}}
 
+  /* ---------- christmas banner (24–27 Dec 2026 only) ---------- */
+  .christmas{padding:4px 0 58px}
+  .christmas[hidden]{display:none}
+  .christmas-card{
+    position:relative;overflow:hidden;border-radius:32px;color:#fff;
+    background:linear-gradient(135deg,#173f2c 0%,#1e5238 62%,#5c1a1a 135%);
+    padding:clamp(30px,5vw,48px);box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1.35fr .85fr;gap:36px;align-items:center;
+  }
+  .christmas-card::before,.christmas-card::after{
+    content:"❄";position:absolute;color:rgba(255,255,255,.16);line-height:1;pointer-events:none;
+  }
+  .christmas-card::before{font-size:120px;top:-28px;right:22px}
+  .christmas-card::after{font-size:64px;bottom:-14px;left:38%}
+  .christmas-tag{
+    display:inline-block;font-weight:900;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;
+    color:#ffd9d9;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;margin-bottom:16px;
+  }
+  .christmas-card h2{font-size:clamp(1.8rem,4vw,2.55rem);font-weight:800;color:#fff}
+  .christmas-strapline{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.18rem;color:#cde8d6;margin-top:8px}
+  .christmas-card .christmas-body{color:#eef6f0;font-weight:600;font-size:1.06rem;margin-top:14px;max-width:36rem}
+  .christmas-card .christmas-wish{font-weight:900;color:#fff;margin-top:16px}
+  .christmas-drop{position:relative;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.24);border-radius:22px;padding:22px}
+  .christmas-drop h3{font-size:1.18rem;font-weight:700;color:#fff;margin-bottom:12px}
+  .christmas-drop ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .christmas-drop a{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    background:#fff;color:#173f2c;text-decoration:none;border-radius:14px;padding:12px 16px;min-height:50px;
+    font-weight:800;transition:transform .15s ease;
+  }
+  .christmas-drop a:hover{transform:translateY(-2px)}
+  .christmas-drop a strong{font-family:"Baloo 2",sans-serif;font-size:1.05rem}
+  .christmas-drop a span{color:#a11f1f}
+  @media (max-width:880px){
+    .christmas{padding-bottom:44px}
+    .christmas-card{grid-template-columns:1fr;gap:26px;border-radius:26px}
+  }
+
   /* ---------- appeal ---------- */
   .appeal{
     background:linear-gradient(135deg,var(--purple-deep) 0%,var(--purple) 55%,var(--pink-dark) 130%);
@@ -362,6 +400,29 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1A7 7 0 1 0 5 15.7"/><path d="M8 19v2M12 18v2M16 19v2"/></svg>
           </span>
           <span><strong>Rainy-season appeal is on</strong><span>Shoes, bags &amp; warm tops for children across Malawi</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHRISTMAS MESSAGE: shown only 24–27 December 2026 (visitor's local date) -->
+  <section class="christmas" id="christmasBanner" aria-labelledby="christmas-heading" hidden>
+    <div class="wrap">
+      <div class="christmas-card">
+        <div>
+          <span class="christmas-tag">24–27 December</span>
+          <h2 id="christmas-heading">🎄 Merry Christmas from Reach Beyond Foundation 🇲🇼</h2>
+          <p class="christmas-strapline">Spread joy, share love, celebrate together.</p>
+          <p class="christmas-body">This Christmas, many children in communities across Malawi are in great need — let&rsquo;s bring hope, happiness and a brighter future by sharing gifts, clothes or essentials. 🎁</p>
+          <p class="christmas-wish">Wishing you and your family peace and joy 🙏🏾</p>
+        </div>
+        <div class="christmas-drop">
+          <h3>For drop-off:</h3>
+          <ul>
+            <li><a href="tel:+265992063273"><strong>Joy</strong><span>+265 99206 3273</span></a></li>
+            <li><a href="tel:+265888510819"><strong>Ivy</strong><span>+265 888 510 819</span></a></li>
+            <li><a href="tel:+265991574972"><strong>Dorothy</strong><span>+265 99157 4972</span></a></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -588,6 +649,14 @@
 <script>
   (function () {
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Christmas message: visible only 24–27 December 2026, visitor's local date.
+    var christmasBanner = document.getElementById('christmasBanner');
+    var today = new Date();
+    if (today.getFullYear() === 2026 && today.getMonth() === 11 &&
+        today.getDate() >= 24 && today.getDate() <= 27) {
+      christmasBanner.hidden = false;
+    }
 
     var menuBtn = document.getElementById('menuBtn');
     var navLinks = document.getElementById('navLinks');
