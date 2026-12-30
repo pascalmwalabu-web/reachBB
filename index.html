@@ -708,10 +708,10 @@
       christmasBanner.hidden = false;
     }
 
-// New Year message: visible only 1–5 January 2027, visitor's local date.
+// New Year message: visible 30 December 2026–5 January 2027, visitor's local date.
     var newYearBanner = document.getElementById('newYearBanner');
-    if (today.getFullYear() === 2027 && today.getMonth() === 0 &&
-        today.getDate() >= 1 && today.getDate() <= 5) {
+    if ((today.getFullYear() === 2026 && today.getMonth() === 11 && today.getDate() >= 30) ||
+        (today.getFullYear() === 2027 && today.getMonth() === 0 && today.getDate() <= 5)) {
       newYearBanner.hidden = false;
     }
 
